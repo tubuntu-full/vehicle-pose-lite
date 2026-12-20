@@ -1,39 +1,61 @@
-# Vehicle pose explorer on JupyterLite
+# Applied Control Systems: MkDocs + JupyterLite
 
-An interactive SE(2) pose explorer that runs entirely in the browser: no install, no account, no server.
-Students drag a vehicle (or use sliders) and see the 3×3 homogeneous transform update live,
-then use the same pose from Python in the cells below it.
+A Material for MkDocs course site with a JupyterLite app built in. Notebooks run entirely in the
+student's browser (no install, no account) and can be embedded in any page.
 
-## Deploy to GitHub Pages (one time, about 5 minutes)
+## Layout
 
-1. Create a new GitHub repository and push this folder's contents to its `main` branch.
-2. In the repo, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. The workflow in `.github/workflows/deploy.yml` builds and publishes the site on every push
-   (watch it under the **Actions** tab).
+    mkdocs.yml              site settings and navigation
+    docs/                   MkDocs pages (Markdown)
+    docs/stylesheets/       CSS for embedded notebooks
+    content/                notebooks and data files for JupyterLite
+    requirements.txt        pinned build tools
+    .github/workflows/      builds MkDocs into site/, then JupyterLite into site/lite/
 
-Student link (opens straight into the notebook):
+The built site looks like this:
 
-    https://<your-user>.github.io/<repo>/notebooks/index.html?path=vehicle_pose_explorer.ipynb
+    site/index.html                 MkDocs home
+    site/pose-explorer/index.html   page with the embedded notebook
+    site/lite/                      the JupyterLite app (lab/, notebooks/, files/ ...)
 
-Use `lab/index.html?path=...` instead for the full JupyterLab interface.
+## Add a notebook
 
-## Preview on your own computer
+1. Put `my_notebook.ipynb` in `content/`.
+2. Create `docs/my-topic.md` and embed it:
+
+   ```html
+   <div class="lite-frame">
+     <iframe src="../lite/notebooks/index.html?path=my_notebook.ipynb"
+             title="My notebook"></iframe>
+   </div>
+   ```
+
+   Pages are served as folders (`/my-topic/`), so the path starts with `../lite/`.
+   From `docs/index.md` (the site root) it is `lite/...` instead.
+3. Add the page to `nav:` in `mkdocs.yml` and push.
+
+Use `lite/lab/index.html?path=...` for the full JupyterLab interface or
+`lite/notebooks/index.html?path=...` for the simpler single-notebook view.
+
+## Build and preview locally
 
     pip install -r requirements.txt
-    jupyter lite build --contents content --output-dir dist
-    python -m http.server 8000 -d dist
+    mkdocs build
+    jupyter lite build --contents content --output-dir site/lite
+    python -m http.server 8000 -d site
 
-Then open http://localhost:8000/notebooks/index.html?path=vehicle_pose_explorer.ipynb
-(it must be served over http; opening the files directly does not work).
+Open http://localhost:8000. (`mkdocs serve` works for editing pages, but it does not include the
+JupyterLite app, so embedded notebooks show "not found" there.)
+
+## Deploying
+
+The workflow builds on every push to `main` or `mkdocs`, but **only `main` is published** to
+GitHub Pages. To publish this MkDocs version, merge the `mkdocs` branch into `main`.
+Pages must be set to **Settings → Pages → Source → GitHub Actions** (already done for this repo).
 
 ## Notes
 
-- Kernel: **Python (Pyodide)**. Interactive matplotlib (ipympl) works with this kernel; it has known
-  problems with the xeus-python kernel.
-- `ipympl` is pinned to 0.10.0 in both `requirements.txt` (the browser extension built into the site)
-  and the notebook's setup cell (the Python package installed at runtime). If you upgrade one, upgrade both.
-- The first run downloads Python, numpy and matplotlib into the browser (tens of MB); after that the
-  browser caches them.
-- Students' edits are saved in their own browser storage. To hand work in, use **File → Download**.
-- Add more notebooks by dropping them into `content/` and pushing.
-- The same notebook also runs in regular JupyterLab, Jupyter Notebook, VS Code and Colab.
+- `mkdocs` is pinned to 1.6.1. MkDocs 2.0 drops the plugin and theme system that Material relies on,
+  so don't upgrade it without checking Material's guidance first.
+- `ipympl` is pinned to 0.10.0 here and in the notebook's setup cell; upgrade both together.
+- Students' notebook edits are saved in their own browser. They hand in work with **File → Download**.

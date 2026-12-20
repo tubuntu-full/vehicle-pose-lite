@@ -1,0 +1,4 @@
+site/
+dist/
+.jupyterlite.doit.db
+__pycache__/

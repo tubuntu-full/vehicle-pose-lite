@@ -1,8 +1,8 @@
-name: Build and deploy JupyterLite
+name: Build and deploy MkDocs + JupyterLite
 
 on:
   push:
-    branches: [main]
+    branches: [main, mkdocs]
   workflow_dispatch:
 
 permissions:
@@ -11,7 +11,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -24,13 +24,18 @@ jobs:
           python-version: "3.12"
       - name: Install build tools
         run: pip install -r requirements.txt
-      - name: Build the JupyterLite site
-        run: jupyter lite build --contents content --output-dir dist
+      - name: Build the MkDocs site
+        run: mkdocs build --strict
+      - name: Build JupyterLite into site/lite
+        run: jupyter lite build --contents content --output-dir site/lite
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./site
 
+  # Only main is published. Pushes to other branches build the site (to catch errors)
+  # and keep it as a downloadable artifact on the run page.
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:

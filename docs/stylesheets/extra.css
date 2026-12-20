@@ -1,0 +1,14 @@
+/* Embedded JupyterLite notebooks */
+.lite-frame {
+  width: 100%;
+  height: 85vh;
+  min-height: 640px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.lite-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

@@ -1,0 +1,45 @@
+site_name: Applied Control Systems
+site_description: Interactive notebooks that run in the browser with JupyterLite
+site_url: https://tubuntu-full.github.io/vehicle-pose-lite/
+repo_url: https://github.com/tubuntu-full/vehicle-pose-lite
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: teal
+      toggle: { icon: material/weather-night, name: Dark mode }
+    - scheme: slate
+      primary: teal
+      toggle: { icon: material/weather-sunny, name: Light mode }
+
+nav:
+  - Home: index.md
+  - Coordinate frames:
+      - Vehicle pose explorer: pose-explorer.md
+  - Open JupyterLite: lite/lab/index.html
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+# The JupyterLite app is built into site/lite after MkDocs runs, so links into it
+# can't be checked at MkDocs build time.
+validation:
+  nav:
+    not_found: info
+  links:
+    not_found: info
