@@ -18,6 +18,17 @@ The built site looks like this:
     site/pose-explorer/index.html   page with the embedded notebook
     site/lite/                      the JupyterLite app (lab/, notebooks/, files/ ...)
 
+## Auto-running explorers (this branch)
+
+The pose explorer page embeds JupyterLite's **REPL** app, which runs code from its URL as soon as it
+loads, so students don't have to choose Run All. The explorer code lives in `content/pose_explorer.py`;
+the page's iframe URL installs ipympl, imports it and displays it:
+
+    ../lite/repl/index.html?kernel=python&showBanner=0&hideCodeInput=1&code=<url-encoded Python>
+
+To change what runs, edit the `code=` part (URL-encoded: newline is `%0A`, space `%20`).
+The full notebook (`content/vehicle_pose_explorer.ipynb`) is unchanged and linked from the page.
+
 ## Add a notebook
 
 1. Put `my_notebook.ipynb` in `content/`.
