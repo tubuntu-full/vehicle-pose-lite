@@ -261,7 +261,7 @@ class PoseExplorer:
         for k in LIM:
             s = widgets.FloatSlider(
                 value=self.pose[k], min=-LIM[k], max=LIM[k],
-                step=1.0 if k == "theta" else 0.05,
+                step=1.0 if k == "theta" else 0.01,
                 readout_format=".0f" if k == "theta" else ".2f",
                 description=NAMES[k], style=style, layout=wide, continuous_update=True,
             )
